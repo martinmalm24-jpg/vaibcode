@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="et">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tartu Vaib – Startup Ideede Generaator</title>
+  <meta name="description"
+    content="Sisesta oma nimi, eriala ja hobid – saad kohe vingeid (ja veidi jaburdaid) startupi ideid koos elevator pitch-iga." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <main class="container">
+    <header class="hero">
+      <div class="badge">✨ Gemini AI-põhine</div>
+      <h1>Tartu <span class="gradient-text">Vaib</span></h1>
+      <p class="subtitle">Sisesta oma andmed ja saad kohe <strong>vinge startupi idee</strong> koos elevator pitch-iga.
+        Garanteeritult veidi jaburdad.</p>
+    </header>
+
+    <section class="form-section">
+      <form id="generaatorVorm" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="nimi">👤 Sinu nimi</label>
+            <input type="text" id="nimi" name="nimi" placeholder="nt. Martin" autocomplete="given-name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="eriala">🎓 Mida õpid / teed?</label>
+            <input type="text" id="eriala" name="eriala" placeholder="nt. Arvutiteadus, Õigus, Meditsiin..." required />
+          </div>
+
+          <div class="form-group full-width">
+            <label for="hobid">🎯 Sinu hobid</label>
+            <input type="text" id="hobid" name="hobid"
+              placeholder="nt. jooksmine, kohvi joomine, 3D printimine, kasside fotograafia..." required />
+            <span class="hint">Erista komadega – mida rohkem, seda parem!</span>
+          </div>
+        </div>
+
+        <button type="submit" id="genereeriNupp" class="btn-primary">
+          <span class="btn-text">🚀 Genereeri idee</span>
+          <span class="btn-loader" hidden>
+            <span class="spinner"></span> Mõtlen...
+          </span>
+        </button>
+      </form>
+    </section>
+
+    <section id="tulemused" class="tulemused" hidden>
+      <div id="ideeKaart" class="idee-kaart-suur"></div>
+      <div class="tulemused-nupud">
+        <button id="uusIdee" class="btn-primary btn-uus">
+          <span class="btn-text">✨ Genereeri uus idee</span>
+          <span class="btn-loader" hidden>
+            <span class="spinner"></span> Mõtlen...
+          </span>
+        </button>
+        <button id="uuesti" class="btn-secondary">↩ Muuda andmeid</button>
+      </div>
+    </section>
+
+    <section id="viga-teade" class="viga-teade" hidden>
+      <p id="viga-tekst">😬 Midagi läks valesti. Proovi uuesti!</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Loodud ❤️ ja ☕ abil Tartus · <span class="pink">Tartu Vaib 2026</span></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
